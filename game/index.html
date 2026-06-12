@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>瓦爾王國</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>⚜ 瓦爾王國</h1>
+  <div id="resource-bar">
+    <div class="res-chip" id="res-L">
+      <span class="res-label">人力 L</span>
+      <span class="res-value">5</span>
+    </div>
+    <div class="res-chip" id="res-P">
+      <span class="res-label">軍事 P</span>
+      <span class="res-value">5</span>
+    </div>
+    <div class="res-chip" id="res-R">
+      <span class="res-label">聲望 R</span>
+      <span class="res-value">5</span>
+    </div>
+    <div class="res-chip" id="res-T">
+      <span class="res-label">領土 T</span>
+      <span class="res-value">5</span>
+    </div>
+    <div class="res-chip" id="res-W">
+      <span class="res-label">財富 W</span>
+      <span class="res-value">5</span>
+    </div>
+  </div>
+  <div id="round-badge">第 <span id="round-num">1</span> 回合</div>
+</header>
+
+<main>
+
+  <!-- ── Event log ── -->
+  <div id="event-log-area">
+    <h2>◈ 事件日誌</h2>
+    <div id="event-log"></div>
+  </div>
+
+  <!-- ── Commands ── -->
+  <div id="command-area">
+    <h2>◈ 指令選擇</h2>
+    <div id="command-buttons"></div>
+  </div>
+
+  <!-- ── Output panel ── -->
+  <div id="output-area">
+    <h2>◈ 狀態輸出
+      <button id="copy-btn">複製</button>
+    </h2>
+    <pre id="output-text"></pre>
+  </div>
+
+  <!-- ── Phase bar ── -->
+  <div id="phase-bar">
+    <span id="phase-info"></span>
+    <button id="continue-btn" style="display:none">繼續</button>
+  </div>
+
+  <!-- ── Sidebar ── -->
+  <aside id="event-sidebar">
+    <h2>◈ 預知事件</h2>
+    <div id="event-list"></div>
+    <div id="event-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:var(--green)"></div>機遇</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--red)"></div>災厄</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--blue)"></div>混合</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--rare)"></div>罕見 [！]</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--story)"></div>劇情 [∆]</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--text-dim)"></div>未知 [？]</div>
+    </div>
+  </aside>
+
+</main>
+
+<!-- ── Game Over Overlay ── -->
+<div id="gameover-overlay">
+  <div id="gameover-box">
+    <h2>王國覆滅</h2>
+    <p>領土歸零，瓦爾王國的國王羅南·瓦爾尼斯的統治走向終結。</p>
+    <p style="margin-top:10px">存活回合：<strong id="gameover-rounds" style="color:var(--gold)">—</strong></p>
+    <button id="restart-btn">重新開始</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', initUI);
+</script>
+</body>
+</html>
